@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tb-navy-950: #07111f;
+  --tb-navy-900: #0b172a;
+  --tb-navy-800: #112240;
+  --tb-navy-700: #1d3557;
+  --tb-surface-light: #f8f9fa;
+  --tb-surface-warm: #f3f5f8;
+  --tb-surface-white: #ffffff;
+  --tb-blue-600: #2563eb;
+  --tb-blue-500: #3b82f6;
+  --tb-teal-600: #0d9488;
+  --tb-cyan-500: #06b6d4;
+  --tb-slate-900: #0f172a;
+  --tb-slate-600: #475569;
+  --tb-slate-500: #64748b;
+  --tb-slate-400: #94a3b8;
+  --tb-border-light: #e2e8f0;
+  --tb-border-dark: rgba(255, 255, 255, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: var(--tb-navy-950);
+  --color-navy-900: var(--tb-navy-900);
+  --color-navy-800: var(--tb-navy-800);
+  --color-electric: var(--tb-blue-600);
+  --color-teal: var(--tb-teal-600);
+  --color-surface: var(--tb-surface-light);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--tb-surface-white);
+  color: var(--tb-slate-900);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Subtle architectural grid background for dark sections */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
